@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
-import resumeData from '../../assets/resume.pdf?inline';
-import { handleResumeRequest } from '../../server/resume';
+import resumeData from '../assets/resume.pdf?inline';
+import { handleResumeRequest } from '../server/resume';
 
 export const prerender = false;
 

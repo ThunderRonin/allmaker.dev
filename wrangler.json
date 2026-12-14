@@ -4,9 +4,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist/client",
-    "not_found_handling": "404-page",
-    "html_handling": "drop-trailing-slash",
-    "run_worker_first": ["/api/resume"]
+    "run_worker_first": ["/resume", "/resume.pdf"]
   },
   "routes": [
     {

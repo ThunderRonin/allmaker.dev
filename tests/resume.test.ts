@@ -54,7 +54,7 @@ async function assertDenied(response: Response, status: number) {
 async function assertPdf(response: Response) {
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('Content-Type'), 'application/pdf');
-  assert.equal(response.headers.get('Content-Disposition'), 'attachment; filename="amirali-daliri-resume.pdf"');
+  assert.equal(response.headers.get('Content-Disposition'), 'attachment; filename="amiralidaliri-final.pdf"');
   assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
   assert.equal(response.headers.get('Location'), null);
   assert.deepEqual(new Uint8Array(await response.arrayBuffer()), pdf);

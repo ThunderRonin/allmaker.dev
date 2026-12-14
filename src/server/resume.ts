@@ -98,7 +98,7 @@ export async function handleResumeRequest(request: Request, options: ResumeOptio
   return new Response(options.pdf, {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': 'attachment; filename="amirali-daliri-resume.pdf"',
+      'Content-Disposition': 'attachment; filename="amiralidaliri-final.pdf"',
       'Cache-Control': cacheControl,
     },
   });

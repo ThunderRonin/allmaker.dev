@@ -24,6 +24,9 @@ Thumbs.db
 .dev.vars
 .dev.vars.*
 
-# Local visual review and browser-test artifacts
-.playwright-cli/
-.scratch-output/
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*

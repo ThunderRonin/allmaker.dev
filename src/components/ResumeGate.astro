@@ -9,7 +9,7 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAE-xKM6Ewq
   </header>
   <div class="gate-body">
     <dl class="gate-target">
-      <div><dt>TARGET</dt><dd>amirali-daliri-resume.pdf</dd></div>
+      <div><dt>TARGET</dt><dd>amiralidaliri-final.pdf</dd></div>
       <div><dt>SERVICE</dt><dd>Cloudflare Turnstile</dd></div>
     </dl>
     <p id="resume-gate-description">Complete the security check. Your resume download will start automatically after verification.</p>
@@ -50,7 +50,7 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAE-xKM6Ewq
   const status = document.getElementById('resume-gate-status') as HTMLParagraphElement;
   const closeButton = document.getElementById('resume-gate-close') as HTMLButtonElement;
   const retryButton = document.getElementById('resume-gate-retry') as HTMLButtonElement;
-  const filename = 'amirali-daliri-resume.pdf';
+  const filename = 'amiralidaliri-final.pdf';
 
   type Session = {
     phase: 'loading' | 'challenge' | 'submitting' | 'error' | 'success';
@@ -148,7 +148,7 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAE-xKM6Ewq
     showStatus('VERIFYING // Authorizing resume download…');
 
     try {
-      const response = await fetch('/api/resume', {
+      const response = await fetch('/resume', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token }),
@@ -291,7 +291,7 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAE-xKM6Ewq
     border: 1px solid #27272a;
     background: #050507;
     color: #d4d4d8;
-    font-family: var(--font-mono);
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
   }
   .resume-gate::backdrop { background: rgb(0 0 0 / 85%); backdrop-filter: blur(4px); }
