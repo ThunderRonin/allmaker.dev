@@ -60,6 +60,7 @@ const browserCheck = `async () => {
     ["kasb", ["Kasb Platform", "Status:"]],
     ["petaproc", ["PetaProc", "Status:"]],
     ["personalprojects", ["AllKnower", "AllCodex", "AryaMehr Calendar", "AllTracker"]],
+    ["simurgh", ["Simurgh"]],
     ["allknower", ["AllKnower"]],
     ["allcodex", ["AllCodex"]],
     ["aryamehr", ["AryaMehr Calendar"]],

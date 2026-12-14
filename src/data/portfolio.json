@@ -177,6 +177,59 @@
       }
     },
     {
+      "slug": "simurgh",
+      "name": "Simurgh",
+      "eyebrow": "Observability · Grafana context inspector",
+      "summary": "An early-stage Grafana context inspector with browser-based selection, confirmed snapshots, and an experimental local investigation workspace.",
+      "role": "Creator",
+      "start": null,
+      "end": null,
+      "status": "Early-stage / experimental",
+      "featured": true,
+      "stack": [
+        "TypeScript",
+        "Grafana",
+        "Prometheus",
+        "Browser Extensions",
+        "Docker"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/ThunderRonin/simurgh"
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Capture",
+          "value": "Confirm a Grafana panel series and interval, then inspect and export a confirmed JSON snapshot of its context."
+        },
+        {
+          "label": "Investigation",
+          "value": "An experimental local workspace supports bounded, evidence-based investigations."
+        }
+      ],
+      "story": {
+        "context": "Investigating a Grafana panel usually starts with selecting a series and time interval in the browser. Simurgh connects that selection to captured panel data so the context can be confirmed, inspected, exported, and carried into a focused investigation.",
+        "decisions": [
+          {
+            "title": "Make the captured context explicit",
+            "body": "A browser extension lets users select and confirm a Grafana panel series and interval, inspect the captured context, and export a snapshot.",
+            "impact": "Investigations start from confirmed evidence rather than an ad hoc screenshot or recollection."
+          },
+          {
+            "title": "Keep investigation local and bounded",
+            "body": "An experimental local workspace supports bounded, evidence-based investigation with local data handling.",
+            "impact": "The tool stays a focused context inspector rather than expanding into a broad monitoring platform."
+          }
+        ],
+        "outcomes": [
+          "A browser-based Grafana context inspector with confirmed JSON snapshots.",
+          "An experimental local workspace for bounded, evidence-based investigations."
+        ]
+      }
+    },
+    {
       "slug": "allknower",
       "name": "AllKnower",
       "eyebrow": "Personal project · AI knowledge tools",

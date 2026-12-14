@@ -73,6 +73,7 @@ import { experience, notes, profile, projects } from '../data/portfolio';
       { name: 'kasb', summary: 'Open the Kasb Platform case study.' },
       { name: 'petaproc', summary: 'Open the PetaProc case study.' },
       { name: 'personalprojects', summary: 'List personal projects.' },
+      { name: 'simurgh', summary: 'Open the Simurgh project.' },
       { name: 'allknower', summary: 'Open the AllKnower project.' },
       { name: 'allcodex', summary: 'Open the AllCodex project.' },
       { name: 'aryamehr', summary: 'Open the AryaMehr Calendar project.' },
@@ -114,7 +115,7 @@ import { experience, notes, profile, projects } from '../data/portfolio';
         const project = projectFor(command === 'kasb' ? 'kasb-platform' : 'petaproc');
         return project ? projectLine(project) : '<p>That case study is not available.</p>';
       }
-      const projectAliases: Record<string, string> = { allknower: 'allknower', allcodex: 'allcodex-core', aryamehr: 'aryamehr-calendar', alltracker: 'alltracker' };
+      const projectAliases: Record<string, string> = { simurgh: 'simurgh', allknower: 'allknower', allcodex: 'allcodex-core', aryamehr: 'aryamehr-calendar', alltracker: 'alltracker' };
       if (projectAliases[command]) {
         const project = projectFor(projectAliases[command]);
         return project ? projectLine(project) : '<p>That project is not available.</p>';

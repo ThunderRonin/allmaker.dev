@@ -30,6 +30,7 @@ The Freelance entry matches the user's LinkedIn profile: Software Engineer, Free
 
 Names, public source links, and broad descriptions are based on the existing user-curated portfolio content. The text emphasizes purpose and design intent. It does not claim adoption, usage totals, measured outcomes, or live demos.
 
+- [Simurgh](https://github.com/ThunderRonin/simurgh): early-stage Grafana context inspector with browser-based selection, confirmed JSON snapshots, and an experimental local investigation workspace.
 - [AllKnower](https://github.com/ThunderRonin/allknower): semantic RAG and model routing.
 - [AllCodex](https://github.com/ThunderRonin/allcodex-core): worldbuilding knowledge base.
 - [AryaMehr Calendar](https://github.com/ThunderRonin/aryamehr-calendar): Persian and Zoroastrian calendar for Zepp OS.
