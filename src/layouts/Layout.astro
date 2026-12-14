@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { profile } from '../data/portfolio';
+import ResumeGate from '../components/ResumeGate.astro';
 
 interface Props {
   title?: string;
@@ -80,5 +81,6 @@ const article = type === 'article' && publishedAt ? {
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="ambient-mark" aria-hidden="true"></div>
     <slot />
+    <ResumeGate />
   </body>
 </html>

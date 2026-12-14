@@ -21,6 +21,8 @@ Thumbs.db
 
 # Cloudflare Wrangler
 .wrangler/
+.dev.vars
+.dev.vars.*
 
 # Local visual review and browser-test artifacts
 .playwright-cli/

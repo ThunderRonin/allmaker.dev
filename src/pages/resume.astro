@@ -11,7 +11,7 @@ const featured = projects.filter((project) => project.featured);
     <a class="back-link" href="/#hero">← Back to portfolio</a>
     <header class="resume-header">
       <div><p class="eyebrow">Résumé · {profile.location}</p><h1>{profile.name}</h1><p class="resume-headline">{profile.headline}</p></div>
-      <a class="button" href="/resume.pdf" download="amirali-daliri-resume.pdf">Download PDF ↓</a>
+      <a class="button" href="/?resume=1" data-resume-gate>Download PDF ↓</a>
     </header>
     <div class="resume-contact"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a></div>
     <section class="resume-section"><p class="eyebrow">Profile</p><p class="resume-summary">{profile.summary}</p></section>

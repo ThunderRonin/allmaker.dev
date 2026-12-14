@@ -130,7 +130,7 @@ import { experience, notes, profile, projects } from '../data/portfolio';
         return `<p>Technologies and areas named in the project records: ${escapeHtml(stacks.join(' · '))}</p>`;
       }
       if (command === 'contact') return `<p>Email: ${link(`mailto:${profile.email}`, profile.email)}<br>GitHub: ${link(profile.github, 'GitHub')}<br>LinkedIn: ${link(profile.linkedin, 'LinkedIn')}<br>Telegram: ${link(profile.telegram, 'Telegram')}</p>`;
-      if (command === 'resume') return `<p>${link('/resume', 'HTML resume')} · ${link('/resume.pdf', 'Download the PDF resume')}</p>`;
+      if (command === 'resume') return `<p>${link('/resume', 'HTML resume')} · <a class="text-zinc-100 underline underline-offset-2" href="/?resume=1" data-resume-gate>Download the PDF resume</a></p>`;
       if (command === 'notes') return `<p>Engineering notes: ${notes.map((note) => link(`/notes/${encodeURIComponent(note.slug)}`, note.title)).join(' · ')}</p>`;
       if (command === 'date') return `<p>${escapeHtml(new Date().toISOString())} (UTC)</p>`;
       if (command === 'clear') return '';

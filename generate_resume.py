@@ -18,7 +18,7 @@ from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "src" / "data" / "portfolio.json"
-OUTPUT_PATH = ROOT / "public" / "resume.pdf"
+OUTPUT_PATH = ROOT / "src" / "assets" / "resume.pdf"
 ACCENT = colors.HexColor("#a92f48")
 INK = colors.HexColor("#17171b")
 BODY = colors.HexColor("#292930")

@@ -4,7 +4,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const distRoot = path.resolve(projectRoot, process.argv[2] ?? 'dist');
+const defaultBuild = existsSync(path.join(projectRoot, 'dist/client')) ? 'dist/client' : 'dist';
+const distRoot = path.resolve(projectRoot, process.argv[2] ?? defaultBuild);
 const siteOrigin = 'https://allmaker.dev';
 assert.ok(existsSync(distRoot), 'Run `npm run build` or pass an existing build directory before the route smoke check.');
 

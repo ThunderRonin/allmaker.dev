@@ -6,7 +6,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const buildRoot = path.resolve(projectRoot, process.argv[2] ?? 'dist');
+const defaultBuild = existsSync(path.join(projectRoot, 'dist/client')) ? 'dist/client' : 'dist';
+const buildRoot = path.resolve(projectRoot, process.argv[2] ?? defaultBuild);
 const playwrightCli = process.env.PW_WSL_BIN ?? '/home/allmaker/.local/bin/pw-wsl';
 assert.ok(existsSync(path.join(buildRoot, 'index.html')), `Build output not found at ${buildRoot}; pass the build directory as the first argument.`);
 assert.ok(existsSync(playwrightCli), `Playwright helper not found at ${playwrightCli}; set PW_WSL_BIN.`);
