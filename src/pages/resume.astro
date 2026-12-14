@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TelemetryHeader from '../components/TelemetryHeader.astro';
+import FooterBar from '../components/FooterBar.astro';
+import { profile, experience, projects, formatPeriod } from '../data/portfolio';
+const featured = projects.filter((project) => project.featured);
+---
+<Layout title={`Résumé — ${profile.name}`} description={`Experience and selected work by ${profile.name}.`} canonical="https://allmaker.dev/resume">
+  <TelemetryHeader />
+  <main id="main" class="page-shell resume-page">
+    <a class="back-link" href="/#hero">← Back to portfolio</a>
+    <header class="resume-header">
+      <div><p class="eyebrow">Résumé · {profile.location}</p><h1>{profile.name}</h1><p class="resume-headline">{profile.headline}</p></div>
+      <a class="button" href="/resume.pdf" download="amirali-daliri-resume.pdf">Download PDF ↓</a>
+    </header>
+    <div class="resume-contact"><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={profile.linkedin}>LinkedIn</a><a href={profile.github}>GitHub</a></div>
+    <section class="resume-section"><p class="eyebrow">Profile</p><p class="resume-summary">{profile.summary}</p></section>
+    <section class="resume-section"><p class="eyebrow">Experience</p>
+      {experience.map((item) => <article class="resume-entry"><div class="entry-line"><h2>{item.role} <span>· {item.organization}</span></h2><span>{formatPeriod(item)}{item.employment ? ` · ${item.employment}` : ''}{item.concurrent ? ' · concurrent' : ''}</span></div><p>{item.summary}</p><ul>{item.focus.map((focus) => <li>{focus}</li>)}</ul></article>)}
+    </section>
+    <section class="resume-section"><p class="eyebrow">Selected work</p>
+      {featured.map((project) => <article class="resume-entry"><div class="entry-line"><h2>{project.name}</h2><span>{formatPeriod(project)}</span></div><p>{project.summary}</p><p class="muted">{project.role}{project.status ? ` · ${project.status}` : ''}</p><p class="resume-stack">{project.stack.join(' · ')}</p></article>)}
+    </section>
+  </main>
+  <FooterBar />
+</Layout>
+<style>
+.resume-page { min-height:70vh; max-width:54rem; padding-block:2rem 6rem; }
+.back-link { color:var(--muted); font:.75rem var(--font-mono); text-decoration:none; }
+.resume-header { display:flex; justify-content:space-between; gap:2rem; align-items:end; padding:4rem 0 2rem; border-bottom:1px solid var(--line); }
+.resume-header h1 { margin:.45rem 0 0; font-size:clamp(2.5rem,7vw,5rem); line-height:1; letter-spacing:-.07em; }
+.resume-headline { margin:.55rem 0 0; color:var(--muted); font-size:1.12rem; }
+.resume-contact { display:flex; flex-wrap:wrap; gap:1.2rem; padding:1rem 0 2rem; color:#d4ccca; font:.75rem var(--font-mono); }
+.resume-section { padding:1.5rem 0; border-top:1px solid var(--line); }
+.resume-summary { max-width:46rem; color:#d3ccca; }
+.resume-entry { padding:1.25rem 0; border-bottom:1px solid #2b292e; }
+.entry-line { display:flex; justify-content:space-between; gap:1rem; }
+.entry-line h2 { margin:0; font-size:1.12rem; font-weight:550; }
+.entry-line h2 span, .entry-line > span { color:var(--muted); font-size:.8rem; }
+.resume-entry p { margin:.55rem 0; color:#d0c9c7; }
+.resume-entry ul { color:var(--muted); }
+.resume-stack { font:.72rem var(--font-mono); }
+@media(max-width:620px) { .resume-header { align-items:flex-start; flex-direction:column; padding-top:2.5rem; } .entry-line { flex-direction:column; gap:.3rem; } }
+@media print { :global(html), :global(body) { background:white; color:#161616; color-scheme:light; } .resume-page, .resume-page * { color:#161616 !important; } .resume-page .eyebrow { color:#79283a !important; } .resume-page { width:100%; max-width:none; padding:0; } .back-link, :global(.site-header), :global(.site-footer), :global(.ambient-mark), :global(.topology), :global(.topology-control), :global(.skip-link), .button { display:none !important; } .resume-entry, .resume-section { break-inside:avoid; } .resume-page a { color:#161616 !important; text-decoration:underline; } }
+</style>

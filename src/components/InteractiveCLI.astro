@@ -1,203 +1,186 @@
 ---
-// Interactive CLI Shell for ThunderRonin Portfolio
+import { experience, notes, profile, projects } from '../data/portfolio';
 ---
 
-<section class="space-y-3 font-mono mt-8" id="cli" data-purpose="interactive-cli">
-  <div class="flex items-center justify-between border-b border-[#141418] pb-2 text-xs">
+<section class="space-y-3 font-mono mt-8" id="cli" data-purpose="interactive-cli" aria-labelledby="cli-title">
+  <div class="flex items-center justify-between gap-3 border-b border-[#343137] pb-2 text-xs">
     <div class="flex items-center space-x-2">
-      <span class="text-[#e11d48] font-bold">&gt;</span>
-      <h2 class="text-xs md:text-sm font-bold text-zinc-100 uppercase tracking-wider">sh // guest_interactive_console</h2>
+      <span class="text-[#d4475e] font-bold" aria-hidden="true">&gt;</span>
+      <h2 id="cli-title" class="text-xs md:text-sm font-bold text-zinc-100 uppercase tracking-wider">Portfolio console</h2>
     </div>
-    <span class="text-[10px] text-zinc-600 font-mono">TYPE 'help' FOR COMMANDS</span>
+    <span class="text-[11px] text-zinc-400 font-mono">ENTER A COMMAND</span>
   </div>
 
-  <div class="border border-[#141418] bg-[#030304] p-4 md:p-6 space-y-3 text-xs min-h-[250px] flex flex-col justify-between">
-    <!-- Terminal History Output -->
-    <div id="cli-output" class="space-y-2 overflow-y-auto max-h-[360px] text-zinc-300 font-mono text-[11px] leading-relaxed">
-      <div class="text-zinc-500">
-        RONIN_OS v2.4 (x86_64-cloudflare-worker-edge)<br />
-        Session: <span class="text-zinc-400">guest@ThunderRonin-node</span><br />
-        Type <span class="text-[#e11d48] font-bold">help</span> to view available system commands.
-      </div>
+  <noscript>
+    <p class="text-sm text-zinc-300">The optional console needs JavaScript. You can still visit <a class="underline text-zinc-100" href="/work/kasb-platform">Kasb</a>, <a class="underline text-zinc-100" href="/work/petaproc">PetaProc</a>, <a class="underline text-zinc-100" href="/notes/ledger-boundaries">engineering notes</a>, <a class="underline text-zinc-100" href="/resume">the resume</a>, or email <a class="underline text-zinc-100" href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
+  </noscript>
+  <div class="border border-[#343137] bg-[#0b0b0d] p-4 md:p-6 space-y-3 text-xs min-h-[250px] flex flex-col justify-between" data-cli-interactive hidden>
+    <div id="cli-output" class="space-y-2 overflow-y-auto max-h-[360px] text-zinc-300 font-mono text-[11px] leading-relaxed" role="log" aria-live="off" aria-relevant="additions">
+      <p class="text-zinc-400">Amirali Daliri · portfolio console. Type <code class="text-[#d4475e]">help</code> to explore.</p>
+    </div>
+    <p id="cli-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Quick commands">
+      <button type="button" data-cli-command="help" class="cli-quick">help</button>
+      <button type="button" data-cli-command="about" class="cli-quick">about</button>
+      <button type="button" data-cli-command="projects" class="cli-quick">projects</button>
+      <button type="button" data-cli-command="contact" class="cli-quick">contact</button>
+      <button type="button" data-cli-command="resume" class="cli-quick">resume</button>
     </div>
 
-    <!-- Terminal Input Form -->
-    <form id="cli-form" class="flex items-center space-x-2 border-t border-[#141418] pt-3">
-      <span class="text-zinc-600 font-bold select-none text-[11px]">guest@ronin:~$</span>
+    <form id="cli-form" class="flex items-center gap-2 border-t border-[#343137] pt-3">
+      <label for="cli-input" class="text-zinc-400 font-bold select-none text-[11px]">guest@portfolio:~$</label>
       <input
         id="cli-input"
+        name="command"
         type="text"
         autocomplete="off"
+        autocapitalize="off"
         spellcheck="false"
-        class="flex-1 bg-transparent border-none text-[#d4d4d8] focus:outline-none focus:ring-0 font-mono text-xs px-1 placeholder:text-zinc-700"
-        placeholder="type command (e.g. 'help', 'repos', 'allknower')..."
+        aria-label="Portfolio command"
+        aria-describedby="cli-hint"
+        class="min-w-0 flex-1 bg-transparent border-none text-[#eee9e4] focus:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-[#d4475e] font-mono text-xs px-1 rounded-sm"
+        placeholder="try help or kasb"
       />
-      <button type="submit" class="px-2 py-0.5 bg-[#18181b] hover:bg-[#27272a] border border-[#27272a] text-zinc-300 text-[10px] font-bold uppercase transition-colors">
-        EXEC
-      </button>
+      <span id="cli-hint" class="sr-only">Use up and down arrows for command history. Press Tab to complete a unique command.</span>
+      <button type="submit" class="min-h-11 px-3 bg-[#18181d] hover:bg-[#29282e] border border-[#343137] text-zinc-200 text-[11px] font-bold uppercase rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4475e]">Run</button>
     </form>
   </div>
 </section>
 
+<style>
+  .cli-quick { min-height: 44px; padding: .45rem .65rem; border: 1px solid #343137; border-radius: .2rem; color: #c9c4c1; background: #141417; font: 500 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .cli-quick:hover { border-color: #8d3042; color: #fff; }
+  .cli-quick:focus-visible { outline: 2px solid #d4475e; outline-offset: 2px; }
+</style>
+
 <script>
-  function initCLI() {
-    const form = document.getElementById('cli-form') as HTMLFormElement;
-    const input = document.getElementById('cli-input') as HTMLInputElement;
-    const output = document.getElementById('cli-output') as HTMLDivElement;
+  import { experience, notes, profile, projects, formatPeriod } from '../data/portfolio';
+  import { autocomplete, CommandHistory, escapeHtml, resolveCommand, safeHref } from '../scripts/cli-core.mjs';
 
-    if (!form || !input || !output) return;
+  const form = document.getElementById('cli-form') as HTMLFormElement | null;
+  const input = document.getElementById('cli-input') as HTMLInputElement | null;
+  const output = document.getElementById('cli-output') as HTMLDivElement | null;
+  const status = document.getElementById('cli-status') as HTMLParagraphElement | null;
 
-    const commands: Record<string, string | (() => string)> = {
-      help: `Available commands:
-  <span class="text-[#e11d48]">help</span>         - Display this command manual
-  <span class="text-[#e11d48]">about</span>        - Output engineer dossier
-  <span class="text-[#e11d48]">repos</span>        - List featured systems & repositories (@ThunderRonin)
-  <span class="text-[#e11d48]">kasb</span>         - Inspect Kasb Platform ERP & ledger architecture
-  <span class="text-[#e11d48]">allknower</span>    - Inspect AllKnower AI orchestration service
-  <span class="text-[#e11d48]">allcodex</span>     - Inspect AllCodex knowledge base engine
-  <span class="text-[#e11d48]">aryamehr</span>     - Inspect Zepp OS astronomical calendar
-  <span class="text-[#e11d48]">alltracker</span>   - Inspect AllTracker Flutter mobile app
-  <span class="text-[#e11d48]">skills</span>       - List technical proficiencies
-  <span class="text-[#e11d48]">contact</span>      - Output communication endpoints
-  <span class="text-[#e11d48]">resume</span>       - Output resume download endpoint
-  <span class="text-[#e11d48]">uname -a</span>     - Query kernel & edge architecture
-  <span class="text-[#e11d48]">whoami</span>       - Print current authorization status
-  <span class="text-[#e11d48]">date</span>         - Print synchronized UTC timestamp
-  <span class="text-[#e11d48]">clear</span>        - Flush terminal screen`,
+  if (form && input && output && status) {
+    document.querySelector<HTMLElement>('[data-cli-interactive]')?.removeAttribute('hidden');
+    const entries = [
+      { name: 'help', summary: 'Show available commands.' },
+      { name: 'about', summary: 'Summarize the profile.' },
+      { name: 'projects', summary: 'Browse selected production work and personal projects.' },
+      { name: 'repos', summary: 'Alias for projects.' },
+      { name: 'kasb', summary: 'Open the Kasb Platform case study.' },
+      { name: 'petaproc', summary: 'Open the PetaProc case study.' },
+      { name: 'personalprojects', summary: 'List personal projects.' },
+      { name: 'allknower', summary: 'Open the AllKnower project.' },
+      { name: 'allcodex', summary: 'Open the AllCodex project.' },
+      { name: 'aryamehr', summary: 'Open the AryaMehr Calendar project.' },
+      { name: 'alltracker', summary: 'Open the AllTracker project.' },
+      { name: 'bounty', summary: 'Show independent engineering experience.' },
+      { name: 'skills', summary: 'List technologies named in project records.' },
+      { name: 'contact', summary: 'Show contact links.' },
+      { name: 'resume', summary: 'Open the HTML resume and direct PDF.' },
+      { name: 'notes', summary: 'List engineering notes.' },
+      { name: 'date', summary: 'Show the current UTC time.' },
+      { name: 'clear', summary: 'Clear the console.' },
+    ];
+    const commands = entries.map(({ name }) => name);
+    const history = new CommandHistory();
 
-      about: `<span class="text-zinc-300 font-bold">Amirali Daliri</span> (@ThunderRonin):
-Full-Stack Software Engineer & Systems Architect.
-Specializing in high-performance .NET 10 backends, cross-platform Flutter applications, AI orchestration pipelines, and Cloudflare Workers edge architecture.`,
+    const link = (url: string, text: string) => {
+      const href = safeHref(url);
+      if (href === '#') return escapeHtml(text);
+      return `<a class="text-zinc-100 underline underline-offset-2" href="${escapeHtml(href)}">${escapeHtml(text)}</a>`;
+    };
+    const projectLine = (project: (typeof projects)[number]) => {
+      const href = `/work/${encodeURIComponent(project.slug)}`;
+      const stack = Array.isArray(project.stack) ? project.stack.join(' · ') : '';
+      const period = formatPeriod(project);
+      const role = project.role ? `${escapeHtml(project.role)}${period ? ` · ${escapeHtml(period)}` : ''}<br>` : '';
+      const status = project.status ? `<span class="text-zinc-400">Status: ${escapeHtml(project.status)}</span><br>` : '';
+      const highlights = project.highlights?.length ? `<ul class="list-disc pl-4">${project.highlights.map((item) => `<li>${escapeHtml(item.label)}: ${escapeHtml(item.value)}</li>`).join('')}</ul>` : '';
+      const outcomes = project.story?.outcomes?.length ? `<ul class="list-disc pl-4">${project.story.outcomes.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : '';
+      const externalLinks = (project.links ?? []).map((item) => link(item.url, item.label)).join(' · ');
+      return `<div><p><strong class="text-zinc-100">${escapeHtml(project.name)}</strong> — ${escapeHtml(project.summary)}<br>${role}${status}<span class="text-zinc-400">${escapeHtml(stack)}</span><br>${link(href, 'Case study')}${externalLinks ? ` · ${externalLinks}` : ''}</p>${highlights}${outcomes}</div>`;
+    };
+    const projectFor = (slug: string) => projects.find((project) => project.slug === slug);
 
-      repos: `Featured Systems & Repositories (@ThunderRonin):
-  • <a href="https://github.com/Kasb-Platform" target="_blank" class="text-zinc-200 underline">kasb-platform</a> - Enterprise ERP & double-entry ledger (.NET 10, C# 14, Flutter, Docker Swarm)
-  • <a href="https://github.com/ThunderRonin/allknower" target="_blank" class="text-zinc-200 underline">allknower</a> - AI orchestration service (Elysia, Bun, LanceDB, OpenRouter)
-  • <a href="https://github.com/ThunderRonin/allcodex-core" target="_blank" class="text-zinc-200 underline">allcodex-core</a> - Knowledge base grimoire (Trilium ETAPI fork)
-  • <a href="https://github.com/ThunderRonin/aryamehr-calendar" target="_blank" class="text-zinc-200 underline">aryamehr-calendar</a> - Amazfit GTR 4 Zepp OS astronomical calendar
-  • <a href="https://github.com/ThunderRonin/AllTracker" target="_blank" class="text-zinc-200 underline">AllTracker</a> - Dart/Flutter cross-platform habit tracker`,
-
-      kasb: `[kasb-platform]
-Enterprise ERP & Financial Ledger Architecture.
-Stack: .NET 10 + C# 14 + EF Core + Flutter (Dart) + PostgreSQL/SQL Server + Docker Swarm + Caddy
-Key Highlights:
-  • Ledger Invariants: Double-entry consistency, zero-leak transaction bounds, multi-point balance reconciliation.
-  • Document Service: Headless Syncfusion PDF rendering engine for financial invoices & reports.
-  • Infrastructure: High-availability Linux migration onto Docker Swarm with Caddy reverse proxy.
-  • Mobile: Cross-platform Flutter client integration with offline-first synchronization.
-Org: https://github.com/Kasb-Platform`,
-
-      allknower: `[allknower]
-AI orchestration engine for AllCodex lore trees.
-Stack: Bun + Elysia + LanceDB + Prisma + OpenRouter
-Features: Semantic vector search, native re-ranking, automated entity relation inference, lore consistency checks.
-Repo: https://github.com/ThunderRonin/allknower`,
-
-      allcodex: `[allcodex-core]
-Knowledge base data engine and hierarchical note grimoire.
-Custom fork of Trilium with ETAPI extensions, specialized attributes, and relational lore graphs.
-Repo: https://github.com/ThunderRonin/allcodex-core`,
-
-      aryamehr: `[aryamehr-calendar]
-AryaMehr Persian & Zoroastrian Calendar and prayer computation engine for Amazfit GTR 4.
-Stack: TypeScript, Zepp OS Embedded SDK, Astronomical Algorithms.
-Repo: https://github.com/ThunderRonin/aryamehr-calendar`,
-
-      alltracker: `[AllTracker]
-Cross-platform personal habit and telemetry tracking app.
-Stack: Dart + Flutter + Local-First SQLite Engine.
-Repo: https://github.com/ThunderRonin/AllTracker`,
-
-      skills: `Toolchain & Engineering Proficiencies:
-  • Languages:      C# (.NET 10), Dart (Flutter), TypeScript, JavaScript, SQL, Shell, Python
-  • Frameworks:    ASP.NET Core Web API, EF Core, Flutter, Elysia (Bun), SvelteKit, Astro
-  • Architecture:   Double-Entry Accounting, Microservices, Event Logging, Semantic RAG
-  • Infrastructure: Docker Swarm, Linux Administration, Caddy, Cloudflare Workers & DNS
-  • Databases & AI: PostgreSQL, SQL Server, SQLite, LanceDB (Vector), OpenRouter / LLMs`,
-
-      contact: `Communication Endpoints:
-  • GitHub:   https://github.com/ThunderRonin
-  • Email:    amirali@allmaker.dev
-  • Web:      https://allmaker.dev`,
-
-      resume: `Resume dossier available at:
-  • PDF Download: <a href="/resume.pdf" target="_blank" class="text-[#e11d48] underline">/resume.pdf</a> (Amirali Daliri)`,
-
-      'uname -a': `Linux cf-worker-edge-01 6.8.0-ronin #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux`,
-
-      whoami: `guest (UID: 1000, GID: 1000, Roles: [public_observer, edge_client])`,
-
-      date: () => new Date().toUTCString(),
+    const render = (command: string): string => {
+      if (command === 'help') return `<p>Commands: ${commands.map((item) => `<code class="text-[#d4475e]">${escapeHtml(item)}</code>`).join(' · ')}.</p><p>Use Tab to complete a unique command; use ↑ and ↓ to browse history.</p>`;
+      if (command === 'about') return `<p><strong class="text-zinc-100">${escapeHtml(profile.name)}</strong> · ${escapeHtml(profile.handle)}<br>${escapeHtml(profile.headline)} · ${escapeHtml(profile.location)}<br>${escapeHtml(profile.experienceLabel)}<br>${escapeHtml(profile.summary)}</p>`;
+      if (command === 'projects' || command === 'repos') return `<div class="space-y-3">${projects.filter((project) => project.featured).map(projectLine).join('')}${projects.filter((project) => !project.featured).length ? `<p class="text-zinc-400">Personal projects: ${projects.filter((project) => !project.featured).map((project) => link(`/work/${encodeURIComponent(project.slug)}`, project.name)).join(' · ')}</p>` : ''}</div>`;
+      if (command === 'kasb' || command === 'petaproc') {
+        const project = projectFor(command === 'kasb' ? 'kasb-platform' : 'petaproc');
+        return project ? projectLine(project) : '<p>That case study is not available.</p>';
+      }
+      const projectAliases: Record<string, string> = { allknower: 'allknower', allcodex: 'allcodex-core', aryamehr: 'aryamehr-calendar', alltracker: 'alltracker' };
+      if (projectAliases[command]) {
+        const project = projectFor(projectAliases[command]);
+        return project ? projectLine(project) : '<p>That project is not available.</p>';
+      }
+      if (command === 'bounty') {
+        const independent = experience.find((item) => ['freelance', 'independent'].some((token) => item.organization.toLocaleLowerCase('en-US').includes(token)));
+        return independent ? `<p><strong class="text-zinc-100">${escapeHtml(independent.role)}</strong> · ${escapeHtml(formatPeriod(independent))}${independent.concurrent ? ' · concurrent' : ''}<br>${escapeHtml(independent.organization)}<br>${escapeHtml(independent.summary)}<br>${escapeHtml(independent.focus.join(' · '))}</p>` : '<p>No independent experience entry is available.</p>';
+      }
+      if (command === 'personalprojects') return `<div class="space-y-3">${projects.filter((project) => !project.featured).map(projectLine).join('') || '<p>No personal projects are listed yet.</p>'}</div>`;
+      if (command === 'skills') {
+        const stacks = [...new Set(projects.flatMap((project) => Array.isArray(project.stack) ? project.stack : []))];
+        return `<p>Technologies and areas named in the project records: ${escapeHtml(stacks.join(' · '))}</p>`;
+      }
+      if (command === 'contact') return `<p>Email: ${link(`mailto:${profile.email}`, profile.email)}<br>GitHub: ${link(profile.github, 'GitHub')}<br>LinkedIn: ${link(profile.linkedin, 'LinkedIn')}<br>Telegram: ${link(profile.telegram, 'Telegram')}</p>`;
+      if (command === 'resume') return `<p>${link('/resume', 'HTML resume')} · ${link('/resume.pdf', 'Download the PDF resume')}</p>`;
+      if (command === 'notes') return `<p>Engineering notes: ${notes.map((note) => link(`/notes/${encodeURIComponent(note.slug)}`, note.title)).join(' · ')}</p>`;
+      if (command === 'date') return `<p>${escapeHtml(new Date().toISOString())} (UTC)</p>`;
+      if (command === 'clear') return '';
+      return '';
     };
 
-    const history: string[] = [];
-    let historyIndex = -1;
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const rawCmd = input.value.trim();
-      if (!rawCmd) return;
-
-      history.push(rawCmd);
-      historyIndex = history.length;
-
-      const cmd = rawCmd.toLowerCase();
-
-      const cmdRow = document.createElement('div');
-      cmdRow.innerHTML = `<span class="text-zinc-600 font-bold">guest@ronin:~$</span> <span class="text-zinc-200">${escapeHtml(rawCmd)}</span>`;
-      output.appendChild(cmdRow);
-
-      if (cmd === 'clear') {
-        output.innerHTML = '';
+    const run = (raw: string) => {
+      const value = raw.trim();
+      if (!value) return;
+      history.add(value);
+      const command = resolveCommand(value, commands);
+      if (command === 'clear') {
+        output.replaceChildren();
         input.value = '';
+        status.textContent = 'Console cleared.';
         return;
       }
-
-      const res = commands[cmd];
-      const resRow = document.createElement('div');
-      resRow.className = 'text-zinc-400 pl-2 border-l border-[#27272a] py-0.5';
-
-      if (res) {
-        resRow.innerHTML = typeof res === 'function' ? res() : res;
-      } else {
-        resRow.innerHTML = `<span class="text-[#e11d48]">command not found:</span> ${escapeHtml(rawCmd)}. Type <span class="text-[#e11d48]">help</span> for valid commands.`;
-      }
-
-      output.appendChild(resRow);
+      const commandRow = document.createElement('p');
+      commandRow.className = 'text-zinc-400';
+      commandRow.textContent = `guest@portfolio:~$ ${value}`;
+      output.append(commandRow);
+      const resultRow = document.createElement('div');
+      resultRow.className = 'text-zinc-300 pl-2 border-l border-[#343137] py-1 space-y-2 whitespace-pre-wrap break-words';
+      const response = command
+        ? render(command)
+        : `<p><span class="text-[#d4475e]">Unknown command:</span> ${escapeHtml(value)}. Type <code class="text-[#d4475e]">help</code> for available commands.</p>`;
+      resultRow.innerHTML = response;
+      output.append(resultRow);
       input.value = '';
       output.scrollTop = output.scrollHeight;
-    });
+      status.textContent = command ? `${command} command completed.` : `Unknown command. Type help for available commands.`;
+    };
 
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowUp') {
-        if (historyIndex > 0) {
-          historyIndex--;
-          input.value = history[historyIndex] || '';
-        }
-      } else if (e.key === 'ArrowDown') {
-        if (historyIndex < history.length - 1) {
-          historyIndex++;
-          input.value = history[historyIndex] || '';
-        } else {
-          historyIndex = history.length;
-          input.value = '';
-        }
+    form.addEventListener('submit', (event) => { event.preventDefault(); run(input.value); });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowUp') {
+        const value = history.previous(input.value);
+        if (value !== null) { event.preventDefault(); input.value = value; }
+      } else if (event.key === 'ArrowDown') {
+        const value = history.next();
+        if (value !== null) { event.preventDefault(); input.value = value; }
+      } else if (event.key === 'Tab') {
+        const match = autocomplete(input.value, commands);
+        if (match) { event.preventDefault(); input.value = match; }
       }
     });
-
-    function escapeHtml(str: string) {
-      return str.replace(/[&<>'"]/g, (tag) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        "'": '&#39;',
-        '"': '&quot;',
-      }[tag] || tag));
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCLI);
-  } else {
-    initCLI();
+    document.querySelectorAll<HTMLButtonElement>('[data-cli-command]').forEach((button) => {
+      button.addEventListener('click', () => {
+        input.value = button.dataset.cliCommand ?? '';
+        run(input.value);
+      });
+    });
   }
 </script>

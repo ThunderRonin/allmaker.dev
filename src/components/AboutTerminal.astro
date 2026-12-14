@@ -1,31 +1,30 @@
 ---
-// Column 1: Philosophy & Engineering Profile
+import { profile } from '../data/portfolio';
 ---
-
-<div class="space-y-3 font-mono" id="about">
-  <div class="flex items-center space-x-2 border-b border-[#141418] pb-2">
-    <span class="text-[#e11d48] font-bold">&gt;</span>
-    <h2 class="text-xs md:text-sm font-bold text-zinc-100 uppercase tracking-wider">cat about.txt</h2>
+<section class="section page-shell" id="about" aria-labelledby="about-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">How I work</p><h2 id="about-title">Steady systems.<br />Clear decisions.</h2></div>
+    <p>{profile.summary}</p>
   </div>
-
-  <div class="border border-[#141418] bg-[#050507] p-5 h-[calc(100%-2.2rem)] flex flex-col justify-between space-y-4">
-    <div class="space-y-3 text-xs">
-      <p class="leading-relaxed text-zinc-300 font-light">
-        Full-stack software engineer &amp; systems builder focused on enterprise backends, mobile client platforms, AI orchestration runtimes, and Cloudflare edge proxies.
-      </p>
-
-      <p class="leading-relaxed text-zinc-400 font-light">
-        Experienced with high-concurrency <span class="text-zinc-200">.NET 10 (C# 14)</span> services, cross-platform <span class="text-zinc-200">Flutter / Dart</span> applications, Linux Docker Swarm clustering, double-entry financial ledger integrity, and TypeScript/Bun runtimes.
-      </p>
-
-      <p class="leading-relaxed text-zinc-500 font-light text-[11px]">
-        Driven by architectural rigor, low-latency transaction processing, strict balance invariants, and zero-compromise developer ergonomics.
-      </p>
+  <div class="about-grid">
+    <div class="prose about-copy">
+      <p>I work across product and infrastructure, from user-facing flows to the data and operational rules underneath them. The most satisfying problems sit where correctness matters and the path to a safe outcome is not obvious.</p>
+      <p>That means making uncertainty visible, keeping recovery understandable, and choosing tools that fit the constraints around the work.</p>
     </div>
-
-    <div class="pt-3 border-t border-[#141418] text-[10px] flex items-center justify-between">
-      <span class="text-zinc-500 font-mono">PARADIGM: .NET // FLUTTER // SYSTEMS</span>
-      <span class="text-zinc-400 font-bold tracking-wider">ROLE: BUILDER</span>
+    <div class="focus-list" aria-label="Engineering principles">
+      <p><span>01</span><strong>Correctness before confidence</strong><small>Make invariants explicit and failures observable.</small></p>
+      <p><span>02</span><strong>Useful recovery paths</strong><small>Give people a clear next step when automation stops.</small></p>
+      <p><span>03</span><strong>Whole-system ownership</strong><small>Connect interface, service, data, and operations.</small></p>
     </div>
   </div>
-</div>
+</section>
+<style>
+.about-grid { display:grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 7rem); align-items:start; }
+.about-copy { max-width: 38rem; }
+.focus-list { border-top:1px solid var(--line); }
+.focus-list p { display:grid; grid-template-columns:2rem 1fr; gap:.15rem .8rem; margin:0; padding:1rem 0; border-bottom:1px solid var(--line); }
+.focus-list span { grid-row:span 2; color:#de7885; font: .7rem var(--font-mono); padding-top:.2rem; }
+.focus-list strong { font-weight:550; }
+.focus-list small { color:var(--muted); font-size:.88rem; }
+@media (max-width:700px) { .about-grid { grid-template-columns:1fr; gap:2rem; } }
+</style>

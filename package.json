@@ -8,18 +8,19 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && yarn wrangler deploy",
-    "deploy:pages": "astro build && yarn wrangler pages deploy dist/client",
-    "astro": "astro"
+    "deploy:pages": "astro build && yarn wrangler pages deploy dist",
+    "astro": "astro",
+    "test:interactions": "node --test scripts/tests/cli-core.test.mjs scripts/tests/content-routes.test.mjs",
+    "smoke:routes": "node scripts/smoke-routes.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.3.2",
     "@tailwindcss/vite": "^4.3.3",
-    "@types/three": "^0.186.0",
     "astro": "^7.3.3",
     "tailwindcss": "^4.3.3",
-    "three": "^0.186.0"
+    "three": "^0.186.1"
   },
   "devDependencies": {
+    "@types/three": "^0.186.0",
     "wrangler": "^4.133.0"
   }
 }

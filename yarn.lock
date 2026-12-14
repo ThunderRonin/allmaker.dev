@@ -2,17 +2,6 @@
 # yarn lockfile v1
 
 
-"@astrojs/cloudflare@^14.3.2":
-  version "14.3.2"
-  resolved "https://registry.yarnpkg.com/@astrojs/cloudflare/-/cloudflare-14.3.2.tgz#4e9889c3c97077c10ad20c5ecbf9ed4d68b1824a"
-  integrity sha512-4aWixXcCsxOGUH/alrJ/a/Nm5pKYBy8vqDj6YDmG+yPSLrx5QptLVCJTGyKPRRWtWG4rExPXrD2ClO7jqpYauw==
-  dependencies:
-    "@astrojs/internal-helpers" "0.11.0"
-    "@astrojs/underscore-redirects" "1.0.4"
-    "@cloudflare/vite-plugin" "^1.53.0"
-    piccolore "^0.1.3"
-    vite "^8.0.13"
-
 "@astrojs/compiler-binding-android-arm64@0.4.1":
   version "0.4.1"
   resolved "https://registry.yarnpkg.com/@astrojs/compiler-binding-android-arm64/-/compiler-binding-android-arm64-0.4.1.tgz#9c739588452aeaca93793a23e36d653e5f22cbed"
@@ -129,11 +118,6 @@
     is-docker "^4.0.0"
     package-manager-detector "^1.6.0"
 
-"@astrojs/underscore-redirects@1.0.4":
-  version "1.0.4"
-  resolved "https://registry.yarnpkg.com/@astrojs/underscore-redirects/-/underscore-redirects-1.0.4.tgz#7726a66ff5b1e20f88c563b556e1bab580a50ee1"
-  integrity sha512-sD3bn7i2yC+ocxlhCTshdg3gUM471Nag3wgyHilA+kpmufokvmUu1p5Mw5GT5Xp8SPC1Nlq0BJAgV/lslnWvRw==
-
 "@babel/helper-string-parser@^7.29.7":
   version "7.29.7"
   resolved "https://registry.yarnpkg.com/@babel/helper-string-parser/-/helper-string-parser-7.29.7.tgz#7f0871d99824d23137d60f86fcf6130fd5a1b51f"
@@ -242,18 +226,6 @@
   version "2.16.1"
   resolved "https://registry.yarnpkg.com/@cloudflare/unenv-preset/-/unenv-preset-2.16.1.tgz#d4a3df263ddbfde855bca268be79ea6062856a54"
   integrity sha512-ECxObrMfyTl5bhQf/lZCXwo5G6xX9IAUo+nDMKK4SZ8m4Jvvxp52vilxyySSWh2YTZz8+HQ07qGH/2rEom1vDw==
-
-"@cloudflare/vite-plugin@^1.53.0":
-  version "1.55.0"
-  resolved "https://registry.yarnpkg.com/@cloudflare/vite-plugin/-/vite-plugin-1.55.0.tgz#5999b06c14d70fb49ebb2bf9b41c74579e7b0c5e"
-  integrity sha512-CZ20D6NmsR+bGKUx2Ne4r5BW+r2/RPa7Bjd7jj1VowE5V9gEKV81yS6ml+rXRKzOY0ZuHYZbFnctnoU0FdlxcA==
-  dependencies:
-    "@cloudflare/unenv-preset" "2.16.1"
-    miniflare "5.20260917.0-alpha"
-    unenv "2.0.0-rc.24"
-    workerd "1.20260917.1"
-    wrangler "4.134.0"
-    ws "8.21.0"
 
 "@cloudflare/workerd-darwin-64@1.20260917.1":
   version "1.20260917.1"
@@ -2332,10 +2304,10 @@ tapable@^2.3.3:
   resolved "https://registry.yarnpkg.com/tapable/-/tapable-2.3.3.tgz#5da7c9992c46038221267985ab28421a8879f160"
   integrity sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==
 
-three@^0.186.0:
-  version "0.186.0"
-  resolved "https://registry.yarnpkg.com/three/-/three-0.186.0.tgz#08f70ce80dffa9247a567b421165bec630e86f8d"
-  integrity sha512-cr/fIM2ddMSVbYVgkfD4jLJv7Fh/8ZTjvo+7gQeSVGUZHxpx9FDwoL5iC7hUz/LiRA8wMbqfnb90xKfm1/HHkQ==
+three@^0.186.1:
+  version "0.186.1"
+  resolved "https://registry.yarnpkg.com/three/-/three-0.186.1.tgz#6d50f70c2c437f844179bbb56d6f5b774e1ca38a"
+  integrity sha512-blFeqb49wRCSGUGj7gtpfnSGHy2lwDk94RhUmS1c/hTby70kvChbWpkJ4Pm1390LqzzvTmzgXKHPEafJwCb8jA==
 
 tiny-inflate@^1.0.3:
   version "1.0.3"
@@ -2531,7 +2503,7 @@ workerd@1.20260917.1:
     "@cloudflare/workerd-linux-arm64" "1.20260917.1"
     "@cloudflare/workerd-windows-64" "1.20260917.1"
 
-wrangler@4.134.0, wrangler@^4.133.0:
+wrangler@^4.133.0:
   version "4.134.0"
   resolved "https://registry.yarnpkg.com/wrangler/-/wrangler-4.134.0.tgz#e3c22b9a3a19a12ca67259ea7251b30da9503d64"
   integrity sha512-65JbYVGSt0XpPH8O/y6pNuS0t+AvvwVv+VRPbqYsNI5NMF9oFiJxVoS5GYU47ooamF9ucSXWvGyQ6QnAtXLgRA==

@@ -1,0 +1,27 @@
+---
+import { services, profile } from '../data/portfolio';
+---
+<section class="section page-shell" id="services" aria-labelledby="services-title">
+  <div class="section-heading"><div><p class="eyebrow">Ways to work together</p><h2 id="services-title">Consulting</h2></div><p>Focused engineering support for teams working through consequential technical decisions or delivery bottlenecks.</p></div>
+  <div class="service-grid">
+    {services.map((service) => (
+      <article class="panel service-card">
+        <span class="service-mark" aria-hidden="true">↗</span>
+        <h3>{service.title}</h3>
+        <p>{service.description}</p>
+        <ul>{service.deliverables.map((deliverable) => <li>{deliverable}</li>)}</ul>
+        <a class="service-link" href={`mailto:${profile.email}?subject=${encodeURIComponent(service.emailSubject)}`}>Discuss this work <span aria-hidden="true">→</span></a>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+.service-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1rem; }
+.service-card { min-height:20rem; display:flex; flex-direction:column; align-items:flex-start; }
+.service-mark { color:#e27886; font:1.25rem var(--font-mono); }
+.service-card h3 { margin:1.4rem 0 .45rem; font-size:1.25rem; font-weight:550; letter-spacing:-.03em; }
+.service-card > p { margin:0; color:#c3bcba; }
+.service-card ul { display:grid; gap:.4rem; margin:1rem 0 1.5rem; padding:0; color:var(--muted); list-style:none; font-size:.87rem; }
+.service-card li::before { content:'—'; margin-right:.55rem; color:var(--accent); }
+.service-link { display:flex; width:100%; justify-content:space-between; align-items:center; margin-top:auto; padding-top:1rem; border-top:1px solid var(--line); color:var(--ink); font:.75rem var(--font-mono); text-decoration:none; }
+</style>

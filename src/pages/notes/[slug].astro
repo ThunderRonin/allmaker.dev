@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TelemetryHeader from '../../components/TelemetryHeader.astro';
+import FooterBar from '../../components/FooterBar.astro';
+import { notes, projects } from '../../data/portfolio';
+
+export function getStaticPaths() {
+  return notes.map((note) => ({ params: { slug: note.slug }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const relatedProject = note.relatedProject ? projects.find((project) => project.slug === note.relatedProject) : undefined;
+const title = `${note.title} | Amirali Daliri`;
+---
+
+<Layout title={title} description={note.description} canonical={`https://allmaker.dev/notes/${note.slug}`} type="article" publishedAt={note.publishedAt}>
+  <TelemetryHeader />
+  <main id="main" class="page-shell note-page">
+    <a class="back-link" href="/notes/">← All engineering notes</a>
+    <article>
+      <header class="section note-header">
+        <p class="eyebrow"><time datetime={note.publishedAt}>{note.publishedAt.slice(0, 10)}</time> · {note.readingTime}</p>
+        <h1>{note.title}</h1>
+        <p class="note-description">{note.description}</p>
+        <div class="tag-list">{note.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+      </header>
+      <div class="article-body">
+        {note.sections.map((section) => (
+          <section>
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {section.list && <ul>{section.list.map((item) => <li>{item}</li>)}</ul>}
+          </section>
+        ))}
+      </div>
+      {relatedProject && <aside class="panel related-work"><p class="eyebrow">Related work</p><h2><a href={`/work/${relatedProject.slug}`}>{relatedProject.name} →</a></h2><p>{relatedProject.summary}</p></aside>}
+    </article>
+  </main>
+  <FooterBar />
+</Layout>
+
+<style>
+  .note-page { padding-block: 2.5rem 5rem; }
+  .back-link { color: var(--muted); text-underline-offset: .25rem; }
+  .note-header { border-bottom: 1px solid var(--line); }
+  h1 { max-width: 18ch; margin: .7rem 0 1rem; font-size: clamp(2.4rem, 7vw, 4.8rem); line-height: 1.05; letter-spacing: -.04em; }
+  .note-description { max-width: 68ch; color: var(--muted); font-size: 1.2rem; line-height: 1.65; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .article-body { max-width: 72ch; padding-block: 2rem; }
+  .article-body section + section { margin-top: 2.5rem; }
+  .article-body h2 { font-size: 1.4rem; }
+  .article-body p, .article-body li { color: var(--muted); font-size: 1.05rem; line-height: 1.85; }
+  .related-work { max-width: 72ch; }
+  .related-work h2 { margin: .4rem 0; font-size: 1.3rem; }
+  .related-work h2 a { color: var(--ink); text-decoration: none; }
+  .related-work p:not(.eyebrow) { color: var(--muted); line-height: 1.6; }
+</style>

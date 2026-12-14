@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TelemetryHeader from '../../components/TelemetryHeader.astro';
+import FooterBar from '../../components/FooterBar.astro';
+import { notes } from '../../data/portfolio';
+const latestYear = notes.reduce((latest, note) => {
+  const year = note.publishedAt.slice(0, 4);
+  return year > latest ? year : latest;
+}, '');
+const title = 'Engineering notes — Amirali Daliri';
+const description = 'Original notes on financial consistency, retries, quality evidence, and lean systems.';
+---
+
+<Layout title={title} description={description} canonical="https://allmaker.dev/notes/">
+  <TelemetryHeader />
+  <main id="main" class="page-shell listing-page">
+    <a class="back-link" href="/#notes">← Home</a>
+    <header class="section-heading">
+      <p class="eyebrow">Original writing · {latestYear}</p>
+      <h1>Engineering notes</h1>
+      <p class="prose muted">Practical reasoning about state, recovery, and the evidence behind engineering decisions.</p>
+    </header>
+    <div class="notes-list">
+      {notes.map((note) => (
+        <article class="panel note-card">
+          <p class="eyebrow"><time datetime={note.publishedAt}>{note.publishedAt.slice(0, 10)}</time> · {note.readingTime}</p>
+          <h2><a href={`/notes/${note.slug}`}>{note.title} →</a></h2>
+          <p>{note.description}</p>
+          <div class="tag-list">{note.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+        </article>
+      ))}
+    </div>
+  </main>
+  <FooterBar />
+</Layout>
+
+<style>
+  .listing-page { padding-block: 2.5rem 5rem; }
+  .back-link { display: inline-block; margin-bottom: 2rem; color: var(--muted); text-underline-offset: .25rem; }
+  h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); margin: .4rem 0 1rem; }
+  .notes-list { display: grid; gap: .8rem; margin-top: 2rem; }
+  .note-card h2 { margin: .45rem 0; font-size: 1.3rem; }
+  .note-card h2 a { color: var(--ink); text-decoration: none; }
+  .note-card p:not(.eyebrow) { color: var(--muted); line-height: 1.65; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .4rem; }
+</style>

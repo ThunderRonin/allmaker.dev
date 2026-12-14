@@ -1,0 +1,604 @@
+{
+  "profile": {
+    "name": "Amirali Daliri",
+    "handle": "@theAllmaker",
+    "headline": "Full-stack systems engineer",
+    "summary": "I build software across product, backend, and operations, with a focus on dependable financial workflows, real-time systems, and useful AI tools. I care about making state transitions understandable and recovery paths explicit.",
+    "location": "Tehran, Iran",
+    "email": "amirali@allmaker.dev",
+    "github": "https://github.com/ThunderRonin",
+    "linkedin": "https://www.linkedin.com/in/amirali-daliri",
+    "telegram": "https://t.me/theallmaker",
+    "experienceLabel": "Engineering work since April 2021"
+  },
+  "projects": [
+    {
+      "slug": "kasb-platform",
+      "name": "Kasb Platform",
+      "eyebrow": "Enterprise software · financial workflows",
+      "summary": "Full-stack engineering leadership across an enterprise ERP platform with a double-entry ledger, commerce workflows, web and mobile clients, and operational tooling.",
+      "role": "Chief Technology Officer",
+      "start": "2026-10",
+      "end": "2026-12",
+      "status": "Production work and ongoing initiatives",
+      "featured": true,
+      "stack": [
+        ".NET",
+        "C#",
+        "EF Core",
+        "React Native",
+        "SQL Server",
+        "Docker Swarm",
+        "Linux"
+      ],
+      "links": [
+        {
+          "label": "Kasb Platform on GitHub",
+          "url": "https://github.com/Kasb-Platform"
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Delivered",
+          "value": "Resolved a production ledger consistency defect involving orphaned records."
+        },
+        {
+          "label": "Ongoing",
+          "value": "Payment correctness, operational review, and broader quality work continue as separate efforts."
+        },
+        {
+          "label": "Scope",
+          "value": "Backend services, client applications, document workflows, and engineering operations."
+        }
+      ],
+      "story": {
+        "context": "An enterprise platform needs financial records to remain explainable across edits, reversals, retries, and operational recovery. A visible success response alone cannot establish that related ledger state is consistent.",
+        "decisions": [
+          {
+            "title": "Treat the ledger as an invariant boundary",
+            "body": "I investigated a production case where deleting a related business record could leave ledger state behind. The fix addressed the relationship and deletion behavior at the source of the inconsistency.",
+            "impact": "The specific orphan-record defect was resolved in production. This is a delivered result, separate from other ledger and payment work that remains ongoing."
+          },
+          {
+            "title": "Keep provider truth separate from local effects",
+            "body": "For payment flows, I worked on recording invoice-linked commission details, auditable corrections, authoritative provider outcome checks, and idempotent handling of return claims. Ambiguous outcomes should reach a deliberate review path rather than silently changing a balance.",
+            "impact": "These choices make duplicate effects easier to prevent and uncertain outcomes easier to reconcile. The wider payment program is still in progress; this page does not present it as a completed release."
+          },
+          {
+            "title": "Give operators context with bounded controls",
+            "body": "Operational screens organize reconciliation cases around the information needed to investigate them, while keeping changes narrow and explicit.",
+            "impact": "The interface supports clearer human review without turning diagnostics into broad mutation authority. The merchant and Admin surfaces have staging evidence."
+          }
+        ],
+        "outcomes": [
+          "A concrete ledger consistency fix reached production.",
+          "Payment and quality initiatives retain visible boundaries between focused evidence and full release acceptance.",
+          "The system's recovery and review paths are treated as part of the product, not as afterthoughts."
+        ]
+      },
+      "diagram": [
+        {
+          "label": "Clients",
+          "detail": "Web and mobile workflows"
+        },
+        {
+          "label": "Services",
+          "detail": "Business rules and provider coordination"
+        },
+        {
+          "label": "Financial records",
+          "detail": "Ledger invariants and auditable corrections"
+        },
+        {
+          "label": "Operations",
+          "detail": "Reconciliation and human review"
+        }
+      ]
+    },
+    {
+      "slug": "petaproc",
+      "name": "PetaProc",
+      "eyebrow": "Real-time systems · AI · mobile",
+      "summary": "Real-time WebRTC infrastructure, AI/RAG services, and mobile products shipped from MVP to production across Go, NestJS, Flutter, and React Native.",
+      "role": "Full Stack Software Engineer",
+      "start": "2024-10",
+      "end": "2026-10",
+      "status": "Production systems shipped",
+      "featured": true,
+      "stack": [
+        "Go",
+        "NestJS",
+        "Flutter",
+        "React Native",
+        "WebRTC",
+        "WebSockets",
+        "Redis",
+        "Elasticsearch",
+        "PostgreSQL",
+        "OpenTelemetry",
+        "Sentry",
+        "Solana",
+        "Web3"
+      ],
+      "links": [],
+      "highlights": [
+        {
+          "label": "Search latency",
+          "value": "Cut p95 search latency by ~70% by replacing PostgreSQL full-text search with Elasticsearch."
+        },
+        {
+          "label": "API latency",
+          "value": "Cut p50 API latency by ~45% with Redis-cached Prisma queries."
+        },
+        {
+          "label": "Test coverage",
+          "value": "Reached ~65% widget and ~75% API test coverage on core flows."
+        },
+        {
+          "label": "On-device ML",
+          "value": "Shipped private, on-device deepfake detection in Flutter with TFLite and zero server round-trip."
+        },
+        {
+          "label": "Observability",
+          "value": "Added OpenTelemetry tracing and Sentry monitoring across multi-tenant Go and NestJS microservices."
+        }
+      ],
+      "story": {
+        "context": "PetaProc builds real-time communication, AI tutoring, and Web3-integrated mobile products. I shipped features from MVP to production across Go, NestJS, Flutter, and React Native, from WebRTC media infrastructure to on-device ML.",
+        "decisions": [
+          {
+            "title": "Build real-time infrastructure for live media",
+            "body": "In Joow, I built a Go/Gin backend with a pion WebRTC media relay and WebSocket signaling for live voice and video, scaling with Socket.io and Redis pub/sub and using Asynq and MinIO for asynchronous media processing.",
+            "impact": "Live voice and video stay responsive as concurrent sessions grow, with heavy processing moved off the request path."
+          },
+          {
+            "title": "Keep AI, search, and API paths fast",
+            "body": "For the School tutoring service I worked with NestJS, LangChain, OpenAI, and Qdrant vector search behind real-time WebSocket Q&A, plus a Go REST API with WebRTC live class relay. Across Petapro, I replaced PostgreSQL full-text search with Elasticsearch and cached Prisma queries in Redis.",
+            "impact": "Search p95 latency dropped by ~70%, API p50 latency dropped by ~45%, and multi-tenant PM workflows stayed responsive."
+          },
+          {
+            "title": "Ship mobile with on-device security",
+            "body": "Built a React Native app with Solana wallet integration via web3.js and the Mobile Wallet Adapter, plus ML Kit biometric verification, and a companion Flutter app running TFLite inference on-device for real-time deepfake detection.",
+            "impact": "Sensitive verification stays private with zero server round-trip while cross-platform delivery covers iOS, Android, and web."
+          },
+          {
+            "title": "Make cross-service behavior observable",
+            "body": "Instrumented multi-tenant Go and NestJS microservices with OpenTelemetry tracing and Sentry monitoring, and tracked 8+ conversion events with PostHog.",
+            "impact": "Teams can trace requests across services and measure product behavior from real usage."
+          }
+        ],
+        "outcomes": [
+          "Cut p95 search latency by ~70% and p50 API latency by ~45%.",
+          "Shipped real-time WebRTC, AI/RAG, Web3, and mobile features from MVP to production.",
+          "Reached ~65% widget and ~75% API test coverage on core flows, with 8+ conversion events tracked via PostHog.",
+          "Delivered fully private, on-device deepfake detection with zero server round-trip.",
+          "Instrumented multi-tenant Go/NestJS microservices with OpenTelemetry and Sentry."
+        ]
+      }
+    },
+    {
+      "slug": "allknower",
+      "name": "AllKnower",
+      "eyebrow": "Personal project · AI knowledge tools",
+      "summary": "A semantic RAG and model-routing engine for working with a growing body of knowledge.",
+      "role": "Creator",
+      "start": null,
+      "end": null,
+      "status": "Independent project",
+      "featured": false,
+      "stack": [
+        "TypeScript",
+        "Bun",
+        "Elysia",
+        "LanceDB",
+        "Prisma",
+        "OpenRouter"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/ThunderRonin/allknower"
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Design focus",
+          "value": "Connect retrieval quality and model choice to the question being asked."
+        }
+      ],
+      "story": {
+        "context": "A useful knowledge assistant needs to find relevant material and choose an appropriate model for the question. AllKnower brings semantic retrieval and model routing into one system.",
+        "decisions": [
+          {
+            "title": "Separate retrieval from model choice",
+            "body": "Semantic retrieval finds relevant context; model routing chooses how to handle the request. Keeping these responsibilities distinct makes each decision easier to inspect and improve.",
+            "impact": "The design makes relevance, model choice, and their tradeoffs easier to reason about."
+          }
+        ],
+        "outcomes": [
+          "A semantic RAG and model-routing engine for knowledge work."
+        ]
+      }
+    },
+    {
+      "slug": "allcodex-core",
+      "name": "AllCodex",
+      "eyebrow": "Personal project · worldbuilding knowledge base",
+      "summary": "A worldbuilding knowledge base that connects notes, lore, and relationships as a fictional setting grows.",
+      "role": "Creator",
+      "start": null,
+      "end": null,
+      "status": "Independent project",
+      "featured": false,
+      "stack": [
+        "TypeScript",
+        "JavaScript",
+        "SQLite",
+        "Trilium",
+        "ETAPI"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/ThunderRonin/allcodex-core"
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Design focus",
+          "value": "Make connections and organization part of the writing workflow."
+        }
+      ],
+      "story": {
+        "context": "Long-running creative projects accumulate people, places, events, and unresolved details. AllCodex organizes worldbuilding knowledge so those connections remain useful as the setting grows.",
+        "decisions": [
+          {
+            "title": "Keep relationships visible",
+            "body": "The knowledge base connects structured notes and related pieces of lore instead of leaving every entry isolated.",
+            "impact": "Visible relationships make continuity checks and future writing easier."
+          }
+        ],
+        "outcomes": [
+          "A connected knowledge base for worldbuilding."
+        ]
+      }
+    },
+    {
+      "slug": "aryamehr-calendar",
+      "name": "AryaMehr Calendar",
+      "eyebrow": "Personal project · wearable software",
+      "summary": "A Persian and Zoroastrian calendar for Zepp OS, bringing calendar information and astronomical calculations to a smartwatch.",
+      "role": "Creator",
+      "start": null,
+      "end": null,
+      "status": "Independent project",
+      "featured": false,
+      "stack": [
+        "TypeScript",
+        "Zepp OS",
+        "Astronomical math"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/ThunderRonin/aryamehr-calendar"
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Design focus",
+          "value": "Present culturally specific calendar information within wearable constraints."
+        }
+      ],
+      "story": {
+        "context": "AryaMehr brings Persian and Zoroastrian calendar information to a Zepp OS smartwatch, including astronomical calculations in a compact interface.",
+        "decisions": [
+          {
+            "title": "Fit useful context into a small interface",
+            "body": "The application presents calendar details and astronomical calculations in a compact smartwatch experience.",
+            "impact": "Concise presentation keeps culturally specific calendar context usable on a small display."
+          }
+        ],
+        "outcomes": [
+          "A Persian and Zoroastrian calendar application for Zepp OS."
+        ]
+      }
+    },
+    {
+      "slug": "alltracker",
+      "name": "AllTracker",
+      "eyebrow": "Personal project · activity tracking",
+      "summary": "A local-first Flutter activity tracker for recording personal activities with low-friction logging.",
+      "role": "Creator",
+      "start": null,
+      "end": null,
+      "status": "Independent project",
+      "featured": false,
+      "stack": [
+        "Dart",
+        "Flutter",
+        "Local storage"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/ThunderRonin/AllTracker"
+        }
+      ],
+      "highlights": [
+        {
+          "label": "Design focus",
+          "value": "Keep recording simple and useful when a network is unavailable."
+        }
+      ],
+      "story": {
+        "context": "Personal activity tracking should make recording easy and keep data available when a network is not. AllTracker is a local-first Flutter app organized around those needs.",
+        "decisions": [
+          {
+            "title": "Prioritize quick, resilient capture",
+            "body": "The Flutter app prioritizes quick activity entry and locally available data.",
+            "impact": "The core interaction remains useful when connectivity is absent."
+          }
+        ],
+        "outcomes": [
+          "A local-first Flutter activity tracker."
+        ]
+      }
+    }
+  ],
+  "experience": [
+    {
+      "organization": "Kasb Platform",
+      "role": "Chief Technology Officer",
+      "start": "2026-10",
+      "end": "2026-12",
+      "employment": "Full-time",
+      "summary": "High-concurrency enterprise ERP and financial ledger. Solo full-stack engineering lead directing an autonomous fleet of AI agents and human engineers across DevOps, mobile, web, and backend.",
+      "focus": [
+        "Financial integrity",
+        ".NET 10 / C# 14",
+        "React Native",
+        "DevOps / Docker Swarm",
+        "Syncfusion documents"
+      ],
+      "href": "/work/kasb-platform",
+      "resumeBullets": [
+        "Engineered .NET 10 (C# 14) core services with strict double-entry balance invariants, headless Syncfusion document rendering, and resilient Docker Swarm topologies under severe resource constraints.",
+        "Resolved a production ledger consistency defect by correcting a relationship and deletion path that left orphaned financial records.",
+        "Operated as solo full-stack engineering lead directing an autonomous fleet of AI agents and human engineers across DevOps, mobile (React Native), web, and backend."
+      ]
+    },
+    {
+      "organization": "PetaProc",
+      "role": "Full Stack Software Engineer",
+      "start": "2024-10",
+      "end": "2026-10",
+      "employment": "Full-time",
+      "summary": "Full-stack engineer shipping real-time systems, AI/RAG features, and Web3-integrated mobile apps from MVP to production across Go, NestJS, Flutter, and React Native.",
+      "focus": [
+        "Real-time WebRTC & media",
+        "Go & NestJS services",
+        "AI / RAG",
+        "Flutter & React Native",
+        "Observability & DevOps"
+      ],
+      "href": "/work/petaproc",
+      "resumeBullets": [
+        "Built Go/Gin and NestJS services covering WebRTC media relay, WebSocket signaling, Redis pub/sub, and Qdrant-backed AI tutoring.",
+        "Shipped React Native and Flutter clients with Solana wallet integration, ML Kit biometrics, and on-device TFLite deepfake detection.",
+        "Cut p95 search latency by ~70% via Elasticsearch and p50 API latency by ~45% via Redis-cached Prisma queries; added OpenTelemetry and Sentry."
+      ]
+    },
+    {
+      "organization": "Dorj Wallet",
+      "role": "Back End Developer",
+      "start": "2024-02",
+      "end": "2024-10",
+      "employment": "Full-time",
+      "summary": "Built hardware wallet integration and backend services for a cryptocurrency platform.",
+      "focus": [
+        "Ledger hardware wallets",
+        "Web3 & Ethers.js",
+        "NestJS",
+        "Blockchain"
+      ],
+      "resumeBullets": [
+        "Designed and built hardware wallet integration from scratch for Ledger devices, securing user transactions.",
+        "Developed Web3 and Ethers.js APIs and services enabling blockchain interactions for the platform's core functionality."
+      ]
+    },
+    {
+      "organization": "Freelance",
+      "role": "Software Engineer",
+      "start": "2021-04",
+      "end": null,
+      "employment": "Freelance",
+      "concurrent": true,
+      "summary": "Taking on technology projects end to end across product engineering, backend systems, and automation.",
+      "focus": [
+        "Full-stack delivery",
+        "System design",
+        "Engineering problem solving"
+      ],
+      "href": "https://github.com/ThunderRonin",
+      "resumeBullets": [
+        "Deliver software across product, backend, and client surfaces, from system design through integration.",
+        "Bring data integrity, explicit recovery paths, and operational clarity into full-stack engineering work."
+      ]
+    }
+  ],
+  "services": [
+    {
+      "title": "Systems and product engineering",
+      "description": "Build or improve the service and client paths behind a product, with clear boundaries and practical operations in mind.",
+      "deliverables": [
+        "Architecture and implementation",
+        "Backend and client integration",
+        "A clear handoff and operating notes"
+      ],
+      "emailSubject": "Systems and product engineering"
+    },
+    {
+      "title": "Financial workflow review",
+      "description": "Map how records, retries, reversals, and external providers affect financial state, then make uncertain cases easier to handle safely.",
+      "deliverables": [
+        "Workflow and invariant review",
+        "Failure and recovery analysis",
+        "Focused implementation recommendations"
+      ],
+      "emailSubject": "Financial workflow review"
+    },
+    {
+      "title": "Engineering quality and delivery",
+      "description": "Improve the evidence teams use to judge a change, from focused tests to release decisions.",
+      "deliverables": [
+        "Risk-based quality plan",
+        "Relational and concurrency test strategy",
+        "CI and release-gate guidance"
+      ],
+      "emailSubject": "Engineering quality and delivery"
+    }
+  ],
+  "notes": [
+    {
+      "slug": "ledger-boundaries",
+      "title": "A ledger is a boundary, not a report",
+      "description": "Why business records and financial entries need explicit consistency rules across edits and deletion.",
+      "publishedAt": "2026-10-01T00:51:00+03:30",
+      "readingTime": "1 min read",
+      "tags": [
+        "ledgers",
+        "data integrity",
+        "systems"
+      ],
+      "relatedProject": "kasb-platform",
+      "sections": [
+        {
+          "heading": "Start with what must remain true",
+          "paragraphs": [
+            "A balance is the result of recorded events. Treating it as a number to overwrite makes it difficult to explain how the system reached that state.",
+            "Define the relationships that must hold between business records and ledger entries. Then make every path that creates, edits, reverses, or removes a record respect those rules."
+          ]
+        },
+        {
+          "heading": "Make corrections auditable",
+          "paragraphs": [
+            "When a financial event needs correction, an explicit compensating record often preserves more context than erasing history. The right rule depends on the domain, but it should be deliberate and consistently enforced."
+          ]
+        },
+        {
+          "heading": "Test the boundary",
+          "paragraphs": [
+            "Exercise the transition that could break the relationship, then read the resulting records through the same persistence boundary the application uses. A passing isolated calculation cannot prove that related state stayed consistent."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "retries-and-provider-truth",
+      "title": "Retries need a source of truth",
+      "description": "How to make retries safe when an external provider and a local system can disagree about what happened.",
+      "publishedAt": "2026-10-01T00:51:00+03:30",
+      "readingTime": "1 min read",
+      "tags": [
+        "payments",
+        "reliability",
+        "distributed systems"
+      ],
+      "relatedProject": "kasb-platform",
+      "sections": [
+        {
+          "heading": "A timeout is an unknown",
+          "paragraphs": [
+            "When a request times out, the provider may have completed the operation even though the caller did not receive the response. Treating that timeout as a definite failure can create a second effect on retry."
+          ]
+        },
+        {
+          "heading": "Give each intent a stable identity",
+          "paragraphs": [
+            "A retry should refer to the same business intent. Idempotency keys or an equivalent durable claim let the system recognize repeated delivery and avoid applying the same local effect twice."
+          ]
+        },
+        {
+          "heading": "Reconcile disagreement explicitly",
+          "paragraphs": [
+            "Use the provider's authoritative outcome to decide whether a local balance change is valid. If the result cannot be established, preserve the ambiguity and route it to a review path instead of guessing."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "quality-gates-as-evidence",
+      "title": "A quality gate should say what it proved",
+      "description": "Separate focused test results from release acceptance so each signal stays useful.",
+      "publishedAt": "2026-10-01T00:51:00+03:30",
+      "readingTime": "1 min read",
+      "tags": [
+        "testing",
+        "delivery",
+        "engineering"
+      ],
+      "relatedProject": "kasb-platform",
+      "sections": [
+        {
+          "heading": "Name the scope",
+          "paragraphs": [
+            "A test lane is useful when its name and output make its scope clear. A focused invariant test can provide strong evidence about one behavior without saying that a whole release is ready."
+          ]
+        },
+        {
+          "heading": "Make tests sensitive to the defect",
+          "paragraphs": [
+            "For a critical rule, check that the test fails when the rule is broken. This is especially valuable for relational constraints, concurrent requests, and retry behavior, where a happy-path assertion can miss the failure that matters."
+          ]
+        },
+        {
+          "heading": "Keep the decision honest",
+          "paragraphs": [
+            "Report what ran, what passed, and which gates remain. That lets reviewers use a narrow result confidently without reading it as blanket acceptance."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lean-systems-need-visible-tradeoffs",
+      "title": "Lean systems need visible tradeoffs",
+      "description": "Resource awareness works best when reliability and recovery stay visible in the same design conversation.",
+      "publishedAt": "2026-10-01T00:51:00+03:30",
+      "readingTime": "1 min read",
+      "tags": [
+        "operations",
+        "architecture",
+        "reliability"
+      ],
+      "sections": [
+        {
+          "heading": "Optimize the whole path",
+          "paragraphs": [
+            "Reducing resource use in one component can shift cost or risk elsewhere. Consider the request path, background work, storage, and the people who will diagnose failures together."
+          ]
+        },
+        {
+          "heading": "Protect recovery",
+          "paragraphs": [
+            "A lean design still needs observable states, bounded retries, and a way to recover safely. If an optimization hides failures or makes them harder to repair, its apparent savings may be misleading."
+          ]
+        },
+        {
+          "heading": "Measure what the decision changes",
+          "paragraphs": [
+            "Choose measurements that match the question: resource pressure, queue delay, error behavior, or operator effort. Without evidence, describe a design intent rather than claiming a measured gain."
+          ]
+        }
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "high agency combined with business empathy",
+      "author": "Shooji SENEX",
+      "source": "LinkedIn recommendation",
+      "url": "https://www.linkedin.com/in/amirali-daliri"
+    }
+  ]
+}

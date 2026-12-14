@@ -21,3 +21,7 @@ Thumbs.db
 
 # Cloudflare Wrangler
 .wrangler/
+
+# Local visual review and browser-test artifacts
+.playwright-cli/
+.scratch-output/
